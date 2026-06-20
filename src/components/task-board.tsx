@@ -98,12 +98,9 @@ export function TaskBoard({ initialTasks }: { initialTasks: Task[] }) {
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">Task Board</h2>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          {/* @ts-expect-error - Radix/shadcn asChild typing mismatch */}
-          <DialogTrigger asChild>
-            <Button size="sm">
-              <Plus className="mr-2 h-4 w-4" />
-              New Task
-            </Button>
+          <DialogTrigger render={<Button size="sm" />}>
+            <Plus className="mr-2 h-4 w-4" />
+            New Task
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -147,15 +144,8 @@ export function TaskBoard({ initialTasks }: { initialTasks: Task[] }) {
                             {task.title}
                           </p>
                           <DropdownMenu>
-                            {/* @ts-expect-error - Radix/shadcn asChild typing mismatch */}
-                            <DropdownMenuTrigger asChild>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                              >
-                                <MoreHorizontal className="h-3.5 w-3.5" />
-                              </Button>
+                            <DropdownMenuTrigger render={<Button variant="ghost" size="sm" className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity" />}>
+                              <MoreHorizontal className="h-3.5 w-3.5" />
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                               {STATUS_COLUMNS.filter((s) => s.key !== task.status).map(

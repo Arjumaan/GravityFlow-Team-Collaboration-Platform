@@ -84,11 +84,8 @@ export function TeamRoster() {
                     {member.role}
                   </Badge>
                   <DropdownMenu>
-                    {/* @ts-expect-error - Radix/shadcn asChild typing mismatch */}
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
+                    <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="h-8 w-8" />}>
+                      <MoreHorizontal className="h-4 w-4" />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => handleRoleChange(member.id, member.role === "LEADER" ? "MEMBER" : "LEADER")}>
