@@ -1,65 +1,156 @@
-import Image from "next/image";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { WorkspaceTab } from "@/components/workspace-tab"
+import { TaskBoardWrapper } from "@/components/task-board-wrapper"
+import { AIAlertsPanel } from "@/components/ai-alerts-panel"
+import { PRReviewPanel } from "@/components/pr-review-panel"
+import { TeamRoster } from "@/components/team-roster"
+import { AnalyticsDashboard } from "@/components/analytics-dashboard"
+import { ActivityTimeline } from "@/components/activity-timeline"
+import { SettingsPanel } from "@/components/settings-panel"
+import { NotificationBell } from "@/components/notification-bell"
 
-export default function Home() {
+export default function Dashboard() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex-1 space-y-4">
+      <div className="flex items-center justify-between space-y-2">
+        <h2 className="text-3xl font-bold tracking-tight">Command Center</h2>
+        <div className="flex items-center gap-4">
+          <NotificationBell />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+      <Tabs defaultValue="overview" className="space-y-4">
+        <TabsList className="overflow-x-auto overflow-y-hidden justify-start w-full md:w-auto h-auto p-1">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="workspace">Live Workspace</TabsTrigger>
+          <TabsTrigger value="tasks">Tasks</TabsTrigger>
+          <TabsTrigger value="prs">Pull Requests</TabsTrigger>
+          <TabsTrigger value="team">Team</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
+          <TabsTrigger value="settings">Settings</TabsTrigger>
+        </TabsList>
+
+        {/* ── Overview Tab ────────────────────────────── */}
+        <TabsContent value="overview" className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Task Completion</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">78%</div>
+                <p className="text-xs text-muted-foreground">+2% from last week</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Active Agents</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">3</div>
+                <p className="text-xs text-muted-foreground">Across 4 branches</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Open PRs</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">2</div>
+                <p className="text-xs text-muted-foreground">Pending Review</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Security Alerts</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-destructive">1</div>
+                <p className="text-xs text-muted-foreground">Needs immediate attention</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* AI Alerts Panel */}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+            <div className="col-span-4">
+              <AIAlertsPanel />
+            </div>
+            <div className="col-span-3 space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Team Live Status</CardTitle>
+                  <CardDescription>Active developers in Antigravity.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-8">
+                    <div className="flex items-center">
+                      <div className="ml-4 space-y-1">
+                        <p className="text-sm font-medium leading-none">Alex (Backend)</p>
+                        <p className="text-sm text-muted-foreground">Working on JWT Middleware</p>
+                      </div>
+                      <div className="ml-auto font-medium">
+                        <Badge variant="default" className="bg-green-500/20 text-green-500">LIVE</Badge>
+                      </div>
+                    </div>
+                    <div className="flex items-center">
+                      <div className="ml-4 space-y-1">
+                        <p className="text-sm font-medium leading-none">Sara (Frontend)</p>
+                        <p className="text-sm text-muted-foreground">Login Form UI</p>
+                      </div>
+                      <div className="ml-auto font-medium">
+                        <Badge variant="default" className="bg-green-500/20 text-green-500">LIVE</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              <ActivityTimeline />
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* ── Live Workspace Tab ──────────────────────── */}
+        <TabsContent value="workspace" className="space-y-4">
+          <WorkspaceTab />
+        </TabsContent>
+
+        {/* ── Tasks Tab ───────────────────────────────── */}
+        <TabsContent value="tasks" className="space-y-4">
+          <TaskBoardWrapper />
+        </TabsContent>
+
+        {/* ── Pull Requests Tab ───────────────────────── */}
+        <TabsContent value="prs" className="space-y-4">
+          <PRReviewPanel />
+        </TabsContent>
+
+        {/* ── Team Tab ────────────────────────────────── */}
+        <TabsContent value="team" className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="col-span-2">
+              <TeamRoster />
+            </div>
+            <div className="col-span-1">
+              <ActivityTimeline />
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* ── Analytics Tab ───────────────────────────── */}
+        <TabsContent value="analytics" className="space-y-4">
+          <AnalyticsDashboard />
+        </TabsContent>
+
+        {/* ── Settings Tab ────────────────────────────── */}
+        <TabsContent value="settings" className="space-y-4">
+          <div className="max-w-2xl">
+            <SettingsPanel />
+          </div>
+        </TabsContent>
+
+      </Tabs>
     </div>
-  );
+  )
 }
