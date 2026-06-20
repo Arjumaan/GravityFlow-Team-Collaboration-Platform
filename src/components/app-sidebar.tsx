@@ -7,6 +7,7 @@ import {
   GitPullRequest,
   Home,
   LogOut,
+  PieChart,
   Settings,
   User,
   Users,
@@ -58,6 +59,11 @@ const data = {
       title: "Team",
       url: "#",
       icon: Users,
+    },
+    {
+      title: "Analytics & AI",
+      url: "/analytics",
+      icon: PieChart,
     },
     {
       title: "Settings",

@@ -23,6 +23,8 @@ model User {
   tasks         Task[]         @relation("AssignedTasks")
   activityLogs  ActivityLog[]
   notifications Notification[]
+  metrics       DeveloperMetric[] @relation("DeveloperMetrics")
+  codingSessions CodingSession[]  @relation("UserSessions")
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 }
@@ -112,3 +114,62 @@ model Notification {
   createdAt DateTime @default(now())
 }
 
+// ==========================================
+// NEW SAAS FEATURES DATA MODELS (50 FEATURES)
+// ==========================================
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  action      String
+  resource    String
+  ipAddress   String?
+  status      String   @default("SUCCESS")
+  details     Json?
+  createdAt   DateTime @default(now())
+}
+
+model DeveloperMetric {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation("DeveloperMetrics", fields: [userId], references: [id], onDelete: Cascade)
+  productivity    Int      @default(0) // 0-100 score
+  codeChurn       Float    @default(0.0) // percentage
+  prReviewTimeAvg Int      @default(0) // in minutes
+  techDebtScore   Int      @default(0) // 0-100 score
+  burnoutRisk     String   @default("LOW") // LOW, MEDIUM, HIGH
+  recordedAt      DateTime @default(now())
+}
+
+model AIScanResult {
+  id              String   @id @default(cuid())
+  repository      String
+  pullRequestId   String?
+  riskScore       Int      @default(0)
+  vulnerabilities Json?    // Array of detected security issues
+  suggestions     Json?    // Auto-refactoring suggestions
+  testsGenerated  Boolean  @default(false)
+  apiContractSafe Boolean  @default(true)
+  scannedAt       DateTime @default(now())
+}
+
+model WorkflowAutomation {
+  id                String   @id @default(cuid())
+  projectId         String
+  triggerEvent      String   // e.g., "PR_CREATED", "TASK_DONE"
+  actionType        String   // e.g., "SLACK_MSG", "AUTO_BRANCH"
+  actionPayload     Json     // Config for the action
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+}
+
+model CodingSession {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation("UserSessions", fields: [userId], references: [id], onDelete: Cascade)
+  startTime       DateTime @default(now())
+  endTime         DateTime?
+  idleTimeMinutes Int      @default(0)
+  commandsRun     Int      @default(0)
+  anomalyDetected Boolean  @default(false)
+}
